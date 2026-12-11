@@ -94,106 +94,7 @@
 </section>
 
 <!-- ── AI engines ───────────────────────────────────────────────────────── -->
-<section id="engines">
-  <div class="container">
-    <div class="section-head">
-      <div class="section-kicker">Four models, one job</div>
-      <h2>Three models always. Four on Chrome.</h2>
-      <p>The on-device ONNX runtime runs three models on every browser: an email classifier that sorts each message into 22 scam families — from credential theft, business email compromise, gift-card, advance-fee, romance, prize/giveaway, and sextortion, to job, callback/vishing, tech-support, government impersonation, crypto-investment, delivery/package, refund, and QR-code phishing scams — a URL classifier that scores every link, and a sender-domain trust model that supplies a reputation prior (never a verdict). Deterministic detectors also name lures the 22-class model has no dedicated bucket for, including health-plan/Medicare card-bait scams and OAuth device-code / MFA prompt-bombing phishing. On Chrome, Gemini Nano can add a fourth read when it's available. Nothing is sent to a server.</p>
-<head>
-<meta charset="UTF-8" />
-<link rel="icon" type="image/x-icon" href="favicon.ico" />
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>PhishDiver — AI Phishing &amp; Scam Protection for Email and Web</title>
-<meta name="description" content="PhishDiver catches phishing, scams, and malicious links in your email and on the web before you click. On-device AI, no account, no data shared. Free for Gmail; Pro covers 18+ providers." />
-<meta name="theme-color" content="#070f1c" />
-<link rel="stylesheet" href="css/styles.css" />
-<style>
-  .scam-hero { padding: 5rem 0 3rem; text-align: center; background: var(--grad-hero); }
-  .scam-hero h1 { font-size: 2.4rem; max-width: 700px; margin: 0 auto 1rem; }
-  .scam-hero .lede { max-width: 600px; margin: 0 auto; }
-  .content { max-width: 780px; margin: 0 auto; padding: 3rem 1.5rem; }
-  .scam-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
-  .scam-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1.5rem; transition: border-color 0.2s; }
-  .scam-card:hover { border-color: var(--blue); }
-  .scam-card h3 { margin: 0 0 0.5rem; font-size: 1.1rem; }
-  .scam-card p { color: var(--muted); font-size: 0.95rem; margin: 0 0 1rem; }
-  .scam-card .tag { display: inline-block; background: var(--surface-2); color: var(--faint); font-size: 0.75rem; padding: 0.2rem 0.6rem; border-radius: 4px; margin-right: 0.4rem; margin-bottom: 0.4rem; }
-  .scam-detail { max-width: 780px; margin: 0 auto; padding: 2rem 1.5rem; }
-  .scam-detail h2 { font-size: 1.6rem; margin: 2.5rem 0 1rem; color: var(--text); }
-  .scam-detail p { margin-bottom: 1rem; color: var(--muted); }
-  .scam-detail ul, .scam-detail ol { margin: 0.5rem 0 1.5rem 1.5rem; color: var(--muted); }
-  .scam-detail li { margin-bottom: 0.5rem; }
-  .example-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1.5rem; margin: 1.5rem 0; }
-  .example-box .label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--red); margin-bottom: 0.75rem; font-weight: 600; }
-  .example-box p { color: var(--text); font-style: italic; margin-bottom: 0.5rem; }
-  .tip-box { background: var(--surface-2); border-left: 3px solid var(--green); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 1.25rem 1.5rem; margin: 1.5rem 0; }
-  .tip-box .label { color: var(--green); font-weight: 600; margin-bottom: 0.5rem; }
-  .scam-deep-dive { max-width: 780px; margin: 2.5rem auto 0; }
-  .scam-deep-dive details { border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); }
-  .scam-deep-dive details[open] { border-color: var(--blue); }
-  .scam-deep-dive summary { cursor: pointer; padding: 1.25rem 1.5rem; list-style: none; display: flex; align-items: center; gap: 1rem; }
-  .scam-deep-dive summary::-webkit-details-marker { display: none; }
-  .scam-deep-dive summary::after { content: '+'; margin-left: auto; font-size: 1.4rem; color: var(--faint); font-weight: 300; }
-  .scam-deep-dive details[open] summary::after { content: '−'; }
-  .deep-dive-icon { font-size: 1.8rem; flex-shrink: 0; }
-  .deep-dive-text { display: flex; flex-direction: column; gap: 0.15rem; }
-  .deep-dive-text strong { font-size: 1rem; }
-  .deep-dive-text span { font-size: 0.85rem; color: var(--faint); }
-  .deep-dive-body { padding: 0 1.5rem 1.5rem; }
-  .deep-dive-body h3 { font-size: 1.2rem; margin: 2rem 0 0.75rem; color: var(--blue); }
-  .deep-dive-body p { margin-bottom: 1rem; color: var(--muted); }
-  .deep-dive-body ul, .deep-dive-body ol { margin: 0.5rem 0 1.5rem 1.5rem; color: var(--muted); }
-  .deep-dive-body li { margin-bottom: 0.5rem; }
-</style>
-</head>
-<body>
 
-<header class="site-header">
-  <div class="container nav">
-    <a class="brand" href="index.html">
-      <span class="logo"><img src="images/icon48.png" alt="PhishDiver" /></span>
-      <span>PhishDiver</span>
-    </a>
-    <button class="nav-toggle" id="nav-toggle" aria-label="Menu">☰</button>
-    <nav class="nav-links" id="nav-links">
-      <a href="#features">Features</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#faq">FAQ</a>
-      <a href="guide.html">Guide</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="eula.html">EULA</a>
-      <a href="disclaimer.html">Legal</a>
-      <a class="nav-cta" href="checkout.html">Get Pro</a>
-    </nav>
-  </div>
-</header>
-
-<!-- ── Hero ─────────────────────────────────────────────────────────────── -->
-<section class="hero">
-  <div class="container">
-    <img class="hero-icon" src="images/icon128.png" alt="PhishDiver" />
-    <span class="eyebrow">🧠 On-device AI · No keys or signup for data</span>
-    <h1>Every scam follows a script.<br /><span class="grad">See it before you click.</span></h1>
-    <p class="lede">
-      Scammers win when you act fast — the click, the call, the wire. PhishDiver takes the pressure off.
-      It scans every email as it arrives, decoding links, sender details, attachments, embedded images, and QR codes —
-      so you can see what's suspicious before you click.
-    </p>
-    <div class="hero-ctas">
-      <a class="btn btn-primary btn-lg" href="checkout.html">Get Pro</a>
-      <a class="btn btn-ghost btn-lg" href="#features">Explore features</a>
-    </div>
-    <div class="hero-trust">
-      <span>🔒 Email stays on your device</span>
-      <span>🚫 No account required</span>
-      <span>🌐 Chrome · Brave · Edge</span>
-    </div>
-  </div>
-</section>
-
-<!-- ── AI engines ───────────────────────────────────────────────────────── -->
 <section id="engines">
   <div class="container">
     <div class="section-head">
@@ -559,6 +460,7 @@
 
 <!-- ── Scam Library ───────────────────────────────────────────────────────── -->
 <section id="scams" class="alt">
+  <span id="scam-families" aria-hidden="true"></span>
   <div class="container">
     <div class="section-head">
       <div class="section-kicker">Scam Library</div>
