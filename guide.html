@@ -149,9 +149,10 @@
     When the built-in ONNX classifier flags a message, it also names the scam family it found — one of 22, from
     credential theft, BEC, gift-card, advance-fee, romance, prize/giveaway, and sextortion to job, tech-support,
     government impersonation, crypto-investment, delivery/package, refund, and QR-code phishing — so a "Dangerous"
-    verdict tells you not just that something's wrong, but what the email is trying to do. A dedicated health-bait
-    detector adds a 23rd family — health-plan / Medicare card-bait scams — so those lures are named even when the
-    classifier's family scores are low.
+    verdict tells you not just that something's wrong, but what the email is trying to do. Deterministic detectors add clear names for lures the 22-class model has no dedicated bucket for:
+    health-plan / Medicare card-bait scams, and OAuth device-code / MFA prompt-bombing phishing (for example a fake
+    "enter this code at microsoft.com/devicelogin" or "approve the sign-in request" message). These are named even
+    when the classifier's family scores are low.
   </p>
 
   <h2 id="dangerous-link">5. When you click a dangerous link</h2>

@@ -26,11 +26,11 @@ phishing, scam, and malicious-link protection for email.
 - `images/` — extension icons (16/48/128) reused for branding.
 - `favicon.ico`, `favicon-32.png` — site favicons.
 
-## Scam families (22-class on-device classifier + 1 deterministic family)
+## Scam families (22-class on-device classifier + deterministic family namers)
 
 The landing page and guides reference the shipped extension model, which classifies
-email into twenty-two scam families, plus a dedicated deterministic detector that
-names a 23rd:
+email into twenty-two scam families, plus deterministic detectors that name lures
+the 22-class model has no dedicated bucket for:
 
 1. Credential theft
 2. Business Email Compromise (BEC)
@@ -54,9 +54,8 @@ names a 23rd:
 20. Account-scare / tech-panic scams
 21. Scareware / fake-AV scams
 22. QR-code phishing scams
-23. Health-plan / Medicare card-bait scams — supplied by the deterministic health-bait
-    detector (`lib/health-bait.js`), which names the family even when the classifier's
-    family scores are low.
+23. Health-plan / Medicare card-bait scams — deterministic (`lib/health-bait.js`); named even when the classifier's family scores are low.
+24. OAuth device-code / MFA prompt-bombing phishing — deterministic (`lib/oauth-device-lure.js`); catches fake device-code/MFA approval lures (e.g. "enter this code at microsoft.com/devicelogin", "approve the sign-in request") with multi-group corroboration, moderate score only, and no displacement of a specific model family.
 
 ## Recent updates
 
@@ -66,9 +65,9 @@ names a 23rd:
   it can substitute for a missing domain-age signal, never adds risk, and never overrides a
   known domain age under 90 days. Small legitimate businesses outside the popularity list
   stay `unknown` by design.
-- **23rd scam family:** a deterministic health-bait detector now names health-plan /
-  Medicare card-bait lures ("free Medicare kit/card, confirm your details") even when the
-  22-class model has no confident family for them.
+- **Deterministic family namers:** health-bait and OAuth device-code/MFA prompt-bombing lures
+  are named deterministically (multi-group, moderate score, out-of-band state; never displace a
+  specific model family; WS64 absorbs them for verified-clean senders with no hard evidence).
 - **Fewer false positives on real senders:** fixed legitimate mail from a retirement
   provider (Empower), Shopify order confirmations, an ISC² town-hall notice routed through
   Salesforce Marketing Cloud, a Samsung/Medallia survey, and a DraftKings Predictions
